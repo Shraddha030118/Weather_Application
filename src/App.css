@@ -1,38 +1,293 @@
-.App {
-  text-align: center;
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap");
+
+:root {
+  --mist: #dde7e2;
+  --paper: #f7f9f6;
+  --ink: #12262c;
+  --ink-soft: #4d6168;
+  --teal: #0f5c63;
+  --marigold: #e9a63a;
+  --marigold-deep: #cf8d1f;
+  --rule: #c9d6d0;
+  --danger: #a6362c;
+
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
   min-height: 100vh;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  width: 100%;
+  max-width: 460px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(2rem, 8vh, 4.5rem) 1.25rem 3rem;
+}
+
+/* ---------- Heading ---------- */
+
+.app > h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 9vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.subtitle {
+  margin-top: 0.6rem;
+  max-width: 32ch;
+  color: var(--ink-soft);
+}
+
+/* ---------- Search ---------- */
+
+.search-box {
   display: flex;
-  flex-direction: column;
+  gap: 0.6rem;
+  margin: 2rem 0 1.75rem;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  height: 3rem;
+  padding: 0 1rem;
+  font: 500 1rem var(--body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  transition: box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.search-box input::placeholder {
+  color: #7d9096;
+}
+
+.search-box input:focus {
+  outline: none;
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--teal);
+}
+
+.search-box button {
+  height: 3rem;
+  padding: 0 1.35rem;
+  font: 600 1rem var(--body);
+  text-transform: capitalize;
+  color: var(--ink);
+  background: var(--marigold);
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.search-box button:hover {
+  background: var(--marigold-deep);
+}
+
+.search-box button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.search-box button:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* ---------- Loading + error ---------- */
+
+.message,
+.error {
+  font-weight: 500;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+}
+
+.message {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.5);
+  border: 1.5px dashed var(--ink-soft);
 }
 
-.App-link {
-  color: #61dafb;
+/* three dots that rise while the request is in flight */
+.message::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-right: 36px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 12px 0 0 var(--teal), 24px 0 0 var(--teal);
+  animation: dots 1s ease-in-out infinite;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+@keyframes dots {
+  0%, 100% { transform: translateY(0); opacity: 0.35; }
+  50%      { transform: translateY(-4px); opacity: 1; }
+}
+
+.error {
+  color: var(--danger);
+  background: #fbecea;
+  border: 1.5px solid var(--danger);
+  animation: nudge 0.35s ease;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
+/* ---------- Weather card ---------- */
+
+.weather-card {
+  padding: 1.6rem 1.5rem 0.5rem;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 7px 7px 0 var(--teal);
+  animation: card-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.weather-card h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+  color: var(--teal);
+}
+
+/* the temperature is the one big moment on the page */
+.weather-card > h1 {
+  margin: 0.2rem 0 1.4rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(4.5rem, 24vw, 6.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  animation: settle 0.9s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes settle {
+  from { opacity: 0; letter-spacing: 0.12em; }
+  to   { opacity: 1; letter-spacing: -0.05em; }
+}
+
+/* ---------- Details ---------- */
+
+.weather-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 -1.5rem;
+  border-top: 1.5px solid var(--ink);
+}
+
+.detail {
+  padding: 1rem 1.5rem 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.detail:nth-child(odd) {
+  border-right: 1px solid var(--rule);
+}
+
+.detail:nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+.detail p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.detail h3 {
+  margin-top: 0.1rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* units are added here so the JSX stays untouched */
+.detail:nth-child(1) h3::after { content: "°C"; }
+.detail:nth-child(2) h3::after { content: "%"; }
+.detail:nth-child(3) h3::after { content: " m/s"; }
+.detail:nth-child(4) h3::after { content: " hPa"; }
+
+.detail h3::after {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 380px) {
+  .search-box button {
+    padding: 0 1rem;
   }
-  to {
-    transform: rotate(360deg);
+
+  .weather-card {
+    padding: 1.3rem 1.1rem 0.4rem;
+  }
+
+  .weather-details {
+    margin: 0 -1.1rem;
+  }
+
+  .detail {
+    padding: 0.9rem 1.1rem;
+  }
+
+  .detail h3 {
+    font-size: 1.3rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
